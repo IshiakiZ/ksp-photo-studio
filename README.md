@@ -8,7 +8,7 @@ see-through background if you want one. In the assembly building, in the hangar 
 
 ![A plane on the turntable in the dark showroom](src/PhotoStudio/img/photo-studio-turntable.gif)
 
-For Kerbal Space Program 1.12.x. **Needs [Keystone](https://github.com/IshiakiZ/ksp-keystone) 0.11 or later**, a separate download
+For Kerbal Space Program 1.12.x, and it **needs [Keystone](https://github.com/IshiakiZ/ksp-keystone) 0.11 or later**, a separate download
 ([on SpaceDock](https://spacedock.info/mod/4665/Keystone)): this mod does not load without it.
 
 ## Install
@@ -30,7 +30,7 @@ Press **Alt-P** (Option-P on a Mac), or press **Open the studio** on the mod's p
 
 The mod's page has the lens, the aperture, the side the light comes from, the picture's size and the see-through
 background. With Keystone 0.11.0, four finer details in its Advanced view: the key light's, the fill light's and the rim
-lights' strength, and how dark the craft's own shadows are. [All of them](https://github.com/IshiakiZ/ksp-photo-studio/wiki/Settings).
+lights' strength, and how dark the craft's own shadows are ([all of them](https://github.com/IshiakiZ/ksp-photo-studio/wiki/Settings)).
 
 **Anything in the game, alone** (in flight, on the mod's page): the craft near by and the space centre's buildings, nearest
 first; pick one and everything else is taken away from the game's own cameras where it stands (or only the ground, or
@@ -44,7 +44,7 @@ game's clock stopped if you like. **Everything back** puts it all as it was.
 
 ## Works on
 
-Mac: tried. Windows 11 (Direct3D 11 and OpenGL): 0.1.0 tried; what 0.2.0 adds, not yet. Linux: never run.
+Tried on a Mac, and 0.1.0 on Windows 11 (Direct3D 11 and OpenGL), where what 0.2.0 adds was not tried yet, and never on Linux.
 
 **More:** [the long description](https://github.com/IshiakiZ/ksp-photo-studio/wiki/The-long-description) (everything in full, and what
 was tried on each system) and the rest of the [wiki](https://github.com/IshiakiZ/ksp-photo-studio/wiki).
