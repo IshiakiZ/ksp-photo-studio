@@ -337,7 +337,7 @@ namespace PhotoStudio
             if (seen != null)
             {
                 RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
-                RenderSettings.customReflection = seen;
+                Mirrored.Now = seen;
                 RenderSettings.reflectionIntensity = 1f;
             }
             RenderSettings.fog = false;
@@ -1130,7 +1130,7 @@ namespace PhotoStudio
                     UnityEngine.Object.Destroy(holder);
                 }
                 RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
-                RenderSettings.customReflection = seen;
+                Mirrored.Now = seen;
                 RenderSettings.reflectionIntensity = 1f;
             }
             catch (Exception ex) { Debug.Log("[Photo Studio] no reflections of the set: " + ex.Message); }

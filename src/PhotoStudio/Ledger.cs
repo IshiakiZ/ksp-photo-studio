@@ -98,7 +98,7 @@ namespace PhotoStudio
             Color flat = RenderSettings.ambientLight, sky = RenderSettings.ambientSkyColor, equator = RenderSettings.ambientEquatorColor, ground = RenderSettings.ambientGroundColor;
             float intensity = RenderSettings.ambientIntensity;
             SphericalHarmonicsL2 probe = RenderSettings.ambientProbe;
-            Cubemap reflection = RenderSettings.customReflection;
+            Texture reflection = Mirrored.Now;
             DefaultReflectionMode reflectionMode = RenderSettings.defaultReflectionMode;
             float reflectionIntensity = RenderSettings.reflectionIntensity;
             bool fog = RenderSettings.fog;
@@ -109,7 +109,7 @@ namespace PhotoStudio
                 RenderSettings.ambientSkyColor = sky; RenderSettings.ambientEquatorColor = equator; RenderSettings.ambientGroundColor = ground;
                 RenderSettings.ambientIntensity = intensity;
                 RenderSettings.ambientProbe = probe;
-                RenderSettings.customReflection = reflection;
+                Mirrored.Now = reflection;
                 RenderSettings.defaultReflectionMode = reflectionMode;
                 RenderSettings.reflectionIntensity = reflectionIntensity;
                 RenderSettings.fog = fog;
@@ -123,6 +123,28 @@ namespace PhotoStudio
             float was = QualitySettings.shadowDistance;
             Add(() => QualitySettings.shadowDistance = was);
             QualitySettings.shadowDistance = metres;
+        }
+    }
+
+    /// <summary>
+    /// What the scene mirrors where nothing nearer does (RenderSettings.customReflection). KSP Retooled runs on a newer Unity, where it may be any kind of picture: there the old way of asking for it
+    /// stops with an error when it isn't a cube map that was loaded, and the studio didn't open (a player's log, 2026-12-30). The newer way, customReflectionTexture, is used wherever there is one.
+    /// </summary>
+    static class Mirrored
+    {
+        static readonly System.Reflection.PropertyInfo any = typeof(RenderSettings).GetProperty("customReflectionTexture", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+        public static Texture Now
+        {
+            get
+            {
+                try { return any != null ? any.GetValue(null, null) as Texture : RenderSettings.customReflection; }
+                catch (Exception) { return null; }
+            }
+            set
+            {
+                if (any != null) any.SetValue(null, value, null);
+                else RenderSettings.customReflection = value as Cubemap;
+            }
         }
     }
 }

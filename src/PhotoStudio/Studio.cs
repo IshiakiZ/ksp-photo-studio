@@ -28,7 +28,7 @@ namespace PhotoStudio
     [KSPAddon(KSPAddon.Startup.FlightAndEditor, false)]
     public sealed class Studio : MonoBehaviour
     {
-        public const string Version = "0.3.0";
+        public const string Version = "0.3.1";
         public static readonly string[] Studios = { "white", "green screen", "showroom", "your picture", "outdoors" };
         static readonly string[] Named = { "white studio", "green screen", "showroom", "your picture", "outdoors" };
         static readonly string[] Looks = { "soft", "hard", "low-key", "sunset" };
